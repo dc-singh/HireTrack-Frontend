@@ -75,7 +75,7 @@ frontend-react/
 ### Installation
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/dc-singh/HireTrack-Frontend.git
 cd frontend-react
 npm install
 ```
@@ -137,18 +137,6 @@ To change the backend address in production, update the URL in both `netlify.tom
 Git-based deploys read `netlify.toml`, so the API proxy is active automatically. For manual deploys, upload the `dist/` folder and make sure `_redirects` is included.
 
 See [`CONNECT.md`](./CONNECT.md) for the full step-by-step guide.
-
----
-
-## Responsive behavior
-
-| Screen | Navigation | Applications view | Dashboard stats |
-| --- | --- | --- | --- |
-| Phone (< 768px) | Top bar with menu drawer | Card list | 1 column |
-| Tablet (768px – 1023px) | Top bar with menu drawer | Table | 2 columns |
-| Desktop (1024px and up) | Fixed sidebar | Full table | 4 columns (1280px and up) |
-
-Sign-in uses a two-panel layout on desktop and a single centered card on smaller screens.
 
 ---
 
