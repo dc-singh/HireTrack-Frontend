@@ -1,0 +1,30 @@
+# Netlify build + routing for the HireTrack React frontend.
+# Base directory on Netlify: frontend-react   (if this folder is inside your GitHub repo)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# 1) API proxy: the browser calls https://<your-site>/api/v1/... and Netlify forwards it
+#    to the Render backend. The backend address never appears in the frontend code or UI.
+[[redirects]]
+  from = "/api/*"
+  to = "https://hiretrack-api-hy6y.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# 2) Single-page app fallback so deep links and refreshes work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
